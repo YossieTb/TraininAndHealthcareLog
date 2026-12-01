@@ -1727,6 +1727,8 @@ function init(){
   loadDraft();
   dEl.value=session.date;
   dnLoad(); slLoad();
+  try{ if(typeof dnCondRender==="function")dnCondRender(); }catch(e){}
+  try{ if(typeof dnExcRender==="function")dnExcRender(); }catch(e){}
   var onDatePicked=function(){ setSessionDate(dEl.value); };
   dEl.addEventListener("change",onDatePicked);
   dEl.addEventListener("blur",onDatePicked);
@@ -3244,10 +3246,16 @@ function dnCondRender(){
   DN_COND.forEach(function(t){
     var on=cur===t;
     var bd=on?("background:"+col[t]+";border-color:"+col[t]+";color:#fff;"):"";
-    h+='<button type="button" class="btn btn-ghost" style="margin:2px 6px 2px 0;padding:5px 16px;font-size:13px;'+bd+'" onclick="dnCondToggle(\''+t+'\')">'+(on?"● ":"")+t+'</button>';
+    h+='<button type="button" class="btn btn-ghost" data-cond="'+t+'" style="margin:2px 6px 2px 0;padding:5px 16px;font-size:13px;'+bd+'">'+(on?"● ":"")+t+'</button>';
   });
   box.innerHTML=h;
 }
+(function(){
+  document.addEventListener("click",function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest("[data-cond]"):null;
+    if(b&&typeof dnCondToggle==="function"){ ev.preventDefault(); dnCondToggle(b.getAttribute("data-cond")); }
+  },true);
+})();
 function dnExcToggle(tag){
   var a=dnAll(), d=dnCurDate(), r=(a[d]&&typeof a[d]==="object")?a[d]:{};
   var tags=(r.exc&&Array.isArray(r.exc))?r.exc.slice():[];
@@ -3264,10 +3272,16 @@ function dnExcRender(){
   var h="";
   DN_EXC.forEach(function(t){
     var on=cur.indexOf(t)>=0;
-    h+='<button type="button" class="btn '+(on?"btn-primary":"btn-ghost")+'" style="margin:2px 4px 2px 0;padding:4px 12px;font-size:12px;" onclick="dnExcToggle(\''+t+'\')">'+(on?"✓ ":"")+t+'</button>';
+    h+='<button type="button" class="btn '+(on?"btn-primary":"btn-ghost")+'" data-exc="'+t+'" style="margin:2px 4px 2px 0;padding:4px 12px;font-size:12px;">'+(on?"✓ ":"")+t+'</button>';
   });
   box.innerHTML=h;
 }
+(function(){
+  document.addEventListener("click",function(ev){
+    var b=ev.target&&ev.target.closest?ev.target.closest("[data-exc]"):null;
+    if(b&&typeof dnExcToggle==="function"){ ev.preventDefault(); dnExcToggle(b.getAttribute("data-exc")); }
+  },true);
+})();
 function dnGoalManual(v){ dnUpsertGoal(dnCurDate(), String(v==null?"":v), "manual", new Date().toISOString()); dnMsg(); }
 function dnRest(on){
   var a=dnAll(), d=dnCurDate(), r=(a[d]&&typeof a[d]==="object")?a[d]:{};
