@@ -302,7 +302,11 @@
   .dntxt{min-height:72px; line-height:1.5;}
   .dnin{font-size:15px;}
   /* 対象日チップ: 各セクションの「対象日」を目立たせる */
-  .datectx{display:inline-block;margin:2px 0 8px;padding:4px 12px;border-radius:999px;border:1px solid var(--accent2);background:rgba(77,163,255,.12);color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.02em;}
+  /* 全タブ共通の対象日バー */
+  .globaldate{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:8px 12px;margin:0 -12px 12px;background:var(--card);border-bottom:1px solid var(--line);backdrop-filter:blur(6px);}
+  .globaldate .gd-label{font-size:12px;font-weight:700;color:var(--sub);flex:0 0 auto;}
+  .globaldate input[type="date"]{flex:1;min-width:0;}
+.datectx{display:inline-block;margin:2px 0 8px;padding:4px 12px;border-radius:999px;border:1px solid var(--accent2);background:rgba(77,163,255,.12);color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.02em;}
   .datectx .dc-label{font-weight:600;color:var(--sub);margin-right:6px;font-size:12px;}
 .dnhint{font-size:11px; color:var(--sub); margin-top:6px; line-height:1.5;}
   .dnrow{display:flex; align-items:center; gap:8px; margin-top:12px; font-size:13px;}
@@ -436,16 +440,13 @@
 
 <button type="button" class="totop" id="toTop" onclick="scrollTopSmooth()" aria-label="ページ先頭へ戻る">▲</button>
 
-<div id="tab-entry">
-  <div class="card">
-    <div class="chead" data-chead="area:date" onclick="toggleArea('area:date')">
-      <span class="chev">▼</span><span class="ct">日付</span><span class="cs" data-csum="area:date"></span>
-    </div>
-    <div class="cbody" data-cbody="area:date">
-      <input type="date" id="date" onchange="if(window.g3SyncDate)g3SyncDate();if(window.updateDateContext)updateDateContext();">
-    </div>
-  </div>
+<div class="globaldate" id="globalDateBar">
+  <span class="gd-label">対象日</span>
+  <input type="date" id="date" onchange="if(window.g3SyncDate)g3SyncDate();if(window.updateDateContext)updateDateContext();">
+  <button type="button" class="btn btn-ghost" style="margin:0 0 0 8px;padding:6px 14px;font-size:12px;flex:0 0 auto;" onclick="jumpToday()">今日</button>
+</div>
 
+<div id="tab-entry">
   <div class="card">
     <div class="chead" data-chead="area:goal3" onclick="toggleArea('area:goal3')">
       <span class="chev">▼</span><span class="ct">🎯 今日の目標3種目</span><span class="cs" data-csum="area:goal3">未設定</span>
@@ -3316,6 +3317,16 @@ function dnGoalLines(){
   if(src) src.textContent = r.gts ? ("自分で入力 / 最終更新 "+mstG(r.gts)) : "—";
   var wf=document.getElementById("dnWf");
   if(wf) wf.textContent = r.gwf ? (r.gwf+"　（"+(r.gwfsrc||"workflow")+" / "+mstG(r.gwfts)+"）") : "まだ取り込んでいません。";
+}
+function jumpToday(){
+  var el=document.getElementById("date");
+  if(!el) return;
+  el.value=typeof todayStr==="function"?todayStr():new Date().toISOString().slice(0,10);
+  if(window.g3SyncDate)g3SyncDate();
+  if(window.updateDateContext)updateDateContext();
+  if(typeof setSessionDate==="function")setSessionDate(el.value);
+  try{ if(typeof dnLoad==="function")dnLoad(); }catch(e){}
+  toast("対象日を今日に切り替えました");
 }
 function updateDateContext(){
   var d=(typeof dnCurDate==="function")?dnCurDate():"";
