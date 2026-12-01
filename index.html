@@ -468,7 +468,10 @@
     </div>
   </div>
 
-  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 生活の記録</span><span class="gsub">1日の概要 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
+</div>
+
+<div id="tab-condition" class="hidden">
+  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
   <div class="card">
     <div class="chead" data-chead="area:daynote" onclick="toggleArea('area:daynote')">
       <span class="chev">▼</span><span class="ct">📝 1日の概要</span><span class="cs" data-csum="area:daynote"></span>
@@ -483,7 +486,10 @@
         <span>この日はトレーニングをしなかった（休養日）</span>
       </div>
       <label>休養・中止の理由</label>
-      <input type="text" id="dnReason" class="dnin" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)">
+      <div class="dnrow" style="gap:8px;">
+        <input type="text" id="dnReason" class="dnin" style="flex:1;" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)">
+        <button type="button" class="btn btn-ghost" style="margin-top:0;flex:0 0 auto;font-size:12px;" onclick="dnReasonCopyPrev()">前日と同じ</button>
+      </div>
       <label>この日の調子（1タップで記録・再タップで解除）</label>
       <div class="chips" id="dnCondChips" style="margin-bottom:10px;"></div>
       <label>例外タグ（通常日の評価から外す日だけ選ぶ。複数可）</label>
@@ -668,6 +674,8 @@
 </div>
 </div>
 
+</div>
+
 <div id="tab-history" class="hidden">
   <div class="card">
     <div class="chead" data-chead="area:mtx" onclick="toggleArea('area:mtx')">
@@ -736,9 +744,10 @@
 </div>
 
 <div class="tabbar">
-  <button id="tb1" class="on" onclick="showTab(0)">📝 記録</button>
-  <button id="tb2" onclick="showTab(1)">📋 履歴</button>
-  <button id="tb3" onclick="showTab(2)">📊 ヘルス</button>
+  <button id="tb1" class="on" onclick="showTab(0)">🏋️ 訓練</button>
+  <button id="tb2" onclick="showTab(1)">🩺 体調</button>
+  <button id="tb3" onclick="showTab(2)">📋 履歴</button>
+  <button id="tb4" onclick="showTab(3)">📊 ヘルス</button>
 </div>
 
 <script>
@@ -3151,13 +3160,15 @@ function renderHealth(){
 function showTab(n){
   applyAreaUI();
   document.getElementById("tab-entry").classList.toggle("hidden",n!==0);
-  document.getElementById("tab-history").classList.toggle("hidden",n!==1);
-  document.getElementById("tab-health").classList.toggle("hidden",n!==2);
+  document.getElementById("tab-condition").classList.toggle("hidden",n!==1);
+  document.getElementById("tab-history").classList.toggle("hidden",n!==2);
+  document.getElementById("tab-health").classList.toggle("hidden",n!==3);
   document.getElementById("tb1").classList.toggle("on",n===0);
   document.getElementById("tb2").classList.toggle("on",n===1);
   document.getElementById("tb3").classList.toggle("on",n===2);
-  if(n===1) renderHistory();
-  if(n===2) ensureHealth();
+  document.getElementById("tb4").classList.toggle("on",n===3);
+  if(n===2) renderHistory();
+  if(n===3) ensureHealth();
 }
 var toastTimer=null;
 function toast(msg){
@@ -3229,6 +3240,16 @@ function dnMsg(){
   clearTimeout(dnTmr); dnTmr=setTimeout(function(){ e.textContent=""; },2500);
 }
 function dnSet(k, v){ var p={}; p[k]=String(v==null?"":v); dnPut(p); }
+function dnReasonCopyPrev(){
+  var a=dnAll();
+  var d=dnCurDate();
+  var dd=new Date(d+"T00:00:00"); dd.setDate(dd.getDate()-1);
+  var prev=a[dd.getFullYear()+"-"+String(dd.getMonth()+1).padStart(2,"0")+"-"+String(dd.getDate()).padStart(2,"0")];
+  var txt=(prev&&prev.reason)?prev.reason:"";
+  if(!txt){ toast("前日の理由の記録がありません"); return; }
+  var el=document.getElementById("dnReason"); if(el) el.value=txt;
+  dnSet("reason",txt);
+}
 var DN_COND=["良い","普通","悪い"];
 function dnCondToggle(tag){
   var a=dnAll(), d=dnCurDate(), r=(a[d]&&typeof a[d]==="object")?a[d]:{};
