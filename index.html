@@ -471,89 +471,6 @@
 
 </div>
 
-<div id="tab-condition" class="hidden">
-  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
-  <div class="card">
-    <div class="chead" data-chead="area:daynote" onclick="toggleArea('area:daynote')">
-      <span class="chev">▼</span><span class="ct">📝 1日の概要</span><span class="cs" data-csum="area:daynote"></span>
-    </div>
-    <div class="cbody" data-cbody="area:daynote">
-      <div class="dnhint">この項目は「選んでいる日付」に紐づきます（種目ではなく日単位）。</div>
-      <div class="dnhint" id="dnDateLine"></div>
-      <label>この日の概要・気づき</label>
-      <textarea id="dnSum" class="dntxt" placeholder="例：胸の日。ベンチの調子は良かった。右肩に少し違和感あり。" onblur="dnSet('sum',this.value)"></textarea>
-      <div class="dnrow">
-        <input type="checkbox" id="dnRest" onchange="dnRest(this.checked)">
-        <span>この日はトレーニングをしなかった（休養日）</span>
-      </div>
-      <label>休養・中止の理由</label>
-      <div class="dnrow" style="gap:8px;">
-        <input type="text" id="dnReason" class="dnin" style="flex:1;" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)">
-        <button type="button" class="btn btn-ghost" style="margin-top:0;flex:0 0 auto;font-size:12px;" onclick="dnReasonCopyPrev()">前日と同じ</button>
-      </div>
-      <label>この日の調子（1タップで記録・再タップで解除）</label>
-      <div class="chips" id="dnCondChips" style="margin-bottom:10px;"></div>
-      <label>例外タグ（通常日の評価から外す日だけ選ぶ。複数可）</label>
-      <div class="chips" id="dnExcChips"></div>
-      <div class="dnhint">「外食」「飲み会」「体調不良」「出張・帰省・旅行」「チートデイ」のいずれかを付けた日は、週次評価のコンプラ統計から除外し、注記として扱います。付けない日だけが厳密に判定されます。</div>
-      <label>目標（自分で入力）</label>
-      <textarea id="dnGoal" class="dntxt" placeholder="例：来週はベンチ 60kg×8 を3セット" onblur="dnGoalManual(this.value)"></textarea>
-      <div class="dnhint" id="dnGoalSrc">—</div>
-      <label>目標（自動生成ワークフローから取込）</label>
-      <div class="dnhint" id="dnWf">まだ取り込んでいません。</div>
-      <div class="dnhint" id="dnFetch"></div>
-      <div class="sbtn"><button type="button" class="btn btn-ghost" onclick="fetchGoals(true)">🎯 目標ファイルを再取込</button></div>
-      <div class="dnhint" id="dnSaved"></div>
-      <div class="dnhint" id="dnStatus">記録 0日</div>
-      <div class="dnrecent" id="dnRecent"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="chead" data-chead="area:sleep" onclick="toggleArea('area:sleep')">
-      <span class="chev">&#9654;</span><span class="ct">&#127769; 睡眠メモ</span><span class="cs">服用・眠気・就床・飲酒</span>
-    </div>
-    <div class="cbody collapsed" data-cbody="area:sleep">
-      <div class="qhint">この欄は「選んでいる記録日」の前夜〜当日朝の出来事を書きます。入力は夜ではなく<b>翌朝が楽です</b>：服薬・就床・起床時の症状・飲酒の有無を、朝にまとめて入れれば前夜分がすべて埋まります（保存ボタン不要・自動保存）。日付はこの画面の先頭にある「日付」欄と共通です。</div>
-      <div class="dnhint" id="slDateLine"></div>
-      <div class="sform">
-        <label>服用時刻（深夜0時以降）<input type="time" id="slDose" onchange="slSet('dose',this.value)"></label>
-        <label>就床時刻（深夜0時以降）<input type="time" id="slBed" onchange="slSet('bed',this.value)"></label>
-        <label>眠気が来た時刻（任意）<input type="time" id="slSleepy" onchange="slSet('sleepy',this.value)"></label>
-        <label>起床時の症状（今朝）<select id="slWakesym" onchange="slSet('wakesym',this.value)"><option value="">--</option><option value="なし">なし（気にならない）</option><option value="軽い">軽い（気になるが支障なし）</option><option value="強い">強い（支障がある）</option></select></label>
-        <label>飲酒（前日の夕方〜夜分）<select id="slAlc" onchange="slSet('alc',this.value)"><option value="">--</option><option>なし</option><option>あり</option></select></label>
-      </div>
-      <div class="slhelp"><b>「起床時の症状」</b>＝朝目覚めた直後に<b>自分で感じた不調</b>の強さです。眠気の残り・頭重感・だるさ・ふらつき・筋肉痛・のどの渇きなどをまとめて1つ選びます。<br>なし＝気にならない／軽い＝気になるが活動に支障なし／強い＝支障がある（横になっていたい、二度寝したくなる 等）。自分自身の主観で選んでください。</div>
-      <div class="sbtn">
-        <button type="button" class="btn btn-ghost" onclick="slSleepy(true)">眠気が来た</button>
-        <button type="button" class="btn btn-ghost" onclick="slSleepy(false)">眠気なし</button>
-        <button type="button" class="btn btn-ghost" onclick="slNow()">いま就床</button>
-      </div>
-      <div class="qhint" id="slStatus" style="margin-top:8px;"></div>
-      <div id="slRecent" style="margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="chead" data-chead="area:hwaist" onclick="toggleArea('area:hwaist')">
-      <span class="chev">▼</span><span class="ct">腹囲・胸囲（メタボ基準 85cm未満）</span><span class="cs" data-csum="area:hwaist"></span>
-    </div>
-    <div class="cbody" data-cbody="area:hwaist">
-      <div class="qhint">朝イチ・空腹時・同じ姿勢で測ります。腹囲は臍（へそ）の高さ、胸囲は乳頭の高さで、息を軽く吐いた状態で測ります。健診では腹囲 男性85cm未満が基準です。同じ日付で腹囲・胸囲をまとめて記録でき、記録はこの端末に保存されます（グラフには85cmの基準線を表示）。</div>
-      <div class="dnhint" id="waistDateLine"></div>
-      <div class="wform">
-        <div class="fcell"><span class="flabel">腹囲（cm）</span>
-          <input type="number" id="waistCm" step="0.1" min="40" max="160" inputmode="decimal" placeholder="cm"></div>
-        <div class="fcell"><span class="flabel">胸囲（cm）</span>
-          <input type="number" id="chestCm" step="0.1" min="40" max="200" inputmode="decimal" placeholder="cm"></div>
-        <div class="ffull"><button type="button" class="btn" onclick="addWaist()">追加 / 更新</button></div>
-      </div>
-      <div id="waistList"></div>
-    </div>
-  </div>
-
-  </div></div>
-
   <div class="gcat"><div class="ghead" data-ghead="cat:gym" onclick="toggleCat('cat:gym')"><span class="chev">▼</span><span class="gct">🏋️ トレーニング（ジム）の記録</span><span class="gsub">種目の追加 / 今日の記録 / 保存・出力</span></div><div class="gbody" data-gbody="cat:gym">
   <div class="card">
     <div class="chead" data-chead="area:add" onclick="toggleArea('area:add')">
@@ -675,7 +592,88 @@
 </div>
 </div>
 
-</div>
+<div id="tab-condition" class="hidden">
+  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
+  <div class="card">
+    <div class="chead" data-chead="area:daynote" onclick="toggleArea('area:daynote')">
+      <span class="chev">▼</span><span class="ct">📝 1日の概要</span><span class="cs" data-csum="area:daynote"></span>
+    </div>
+    <div class="cbody" data-cbody="area:daynote">
+      <div class="dnhint">この項目は「選んでいる日付」に紐づきます（種目ではなく日単位）。</div>
+      <div class="dnhint" id="dnDateLine"></div>
+      <label>この日の概要・気づき</label>
+      <textarea id="dnSum" class="dntxt" placeholder="例：胸の日。ベンチの調子は良かった。右肩に少し違和感あり。" onblur="dnSet('sum',this.value)"></textarea>
+      <div class="dnrow">
+        <input type="checkbox" id="dnRest" onchange="dnRest(this.checked)">
+        <span>この日はトレーニングをしなかった（休養日）</span>
+      </div>
+      <label>休養・中止の理由</label>
+      <div class="dnrow" style="gap:8px;">
+        <input type="text" id="dnReason" class="dnin" style="flex:1;" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)">
+        <button type="button" class="btn btn-ghost" style="margin-top:0;flex:0 0 auto;font-size:12px;" onclick="dnReasonCopyPrev()">前日と同じ</button>
+      </div>
+      <label>この日の調子（1タップで記録・再タップで解除）</label>
+      <div class="chips" id="dnCondChips" style="margin-bottom:10px;"></div>
+      <label>例外タグ（通常日の評価から外す日だけ選ぶ。複数可）</label>
+      <div class="chips" id="dnExcChips"></div>
+      <div class="dnhint">「外食」「飲み会」「体調不良」「出張・帰省・旅行」「チートデイ」のいずれかを付けた日は、週次評価のコンプラ統計から除外し、注記として扱います。付けない日だけが厳密に判定されます。</div>
+      <label>目標（自分で入力）</label>
+      <textarea id="dnGoal" class="dntxt" placeholder="例：来週はベンチ 60kg×8 を3セット" onblur="dnGoalManual(this.value)"></textarea>
+      <div class="dnhint" id="dnGoalSrc">—</div>
+      <label>目標（自動生成ワークフローから取込）</label>
+      <div class="dnhint" id="dnWf">まだ取り込んでいません。</div>
+      <div class="dnhint" id="dnFetch"></div>
+      <div class="sbtn"><button type="button" class="btn btn-ghost" onclick="fetchGoals(true)">🎯 目標ファイルを再取込</button></div>
+      <div class="dnhint" id="dnSaved"></div>
+      <div class="dnhint" id="dnStatus">記録 0日</div>
+      <div class="dnrecent" id="dnRecent"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead" data-chead="area:sleep" onclick="toggleArea('area:sleep')">
+      <span class="chev">&#9654;</span><span class="ct">&#127769; 睡眠メモ</span><span class="cs">服用・眠気・就床・飲酒</span>
+    </div>
+    <div class="cbody collapsed" data-cbody="area:sleep">
+      <div class="qhint">この欄は「選んでいる記録日」の前夜〜当日朝の出来事を書きます。入力は夜ではなく<b>翌朝が楽です</b>：服薬・就床・起床時の症状・飲酒の有無を、朝にまとめて入れれば前夜分がすべて埋まります（保存ボタン不要・自動保存）。日付はこの画面の先頭にある「日付」欄と共通です。</div>
+      <div class="dnhint" id="slDateLine"></div>
+      <div class="sform">
+        <label>服用時刻（深夜0時以降）<input type="time" id="slDose" onchange="slSet('dose',this.value)"></label>
+        <label>就床時刻（深夜0時以降）<input type="time" id="slBed" onchange="slSet('bed',this.value)"></label>
+        <label>眠気が来た時刻（任意）<input type="time" id="slSleepy" onchange="slSet('sleepy',this.value)"></label>
+        <label>起床時の症状（今朝）<select id="slWakesym" onchange="slSet('wakesym',this.value)"><option value="">--</option><option value="なし">なし（気にならない）</option><option value="軽い">軽い（気になるが支障なし）</option><option value="強い">強い（支障がある）</option></select></label>
+        <label>飲酒（前日の夕方〜夜分）<select id="slAlc" onchange="slSet('alc',this.value)"><option value="">--</option><option>なし</option><option>あり</option></select></label>
+      </div>
+      <div class="slhelp"><b>「起床時の症状」</b>＝朝目覚めた直後に<b>自分で感じた不調</b>の強さです。眠気の残り・頭重感・だるさ・ふらつき・筋肉痛・のどの渇きなどをまとめて1つ選びます。<br>なし＝気にならない／軽い＝気になるが活動に支障なし／強い＝支障がある（横になっていたい、二度寝したくなる 等）。自分自身の主観で選んでください。</div>
+      <div class="sbtn">
+        <button type="button" class="btn btn-ghost" onclick="slSleepy(true)">眠気が来た</button>
+        <button type="button" class="btn btn-ghost" onclick="slSleepy(false)">眠気なし</button>
+        <button type="button" class="btn btn-ghost" onclick="slNow()">いま就床</button>
+      </div>
+      <div class="qhint" id="slStatus" style="margin-top:8px;"></div>
+      <div id="slRecent" style="margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="chead" data-chead="area:hwaist" onclick="toggleArea('area:hwaist')">
+      <span class="chev">▼</span><span class="ct">腹囲・胸囲（メタボ基準 85cm未満）</span><span class="cs" data-csum="area:hwaist"></span>
+    </div>
+    <div class="cbody" data-cbody="area:hwaist">
+      <div class="qhint">朝イチ・空腹時・同じ姿勢で測ります。腹囲は臍（へそ）の高さ、胸囲は乳頭の高さで、息を軽く吐いた状態で測ります。健診では腹囲 男性85cm未満が基準です。同じ日付で腹囲・胸囲をまとめて記録でき、記録はこの端末に保存されます（グラフには85cmの基準線を表示）。</div>
+      <div class="dnhint" id="waistDateLine"></div>
+      <div class="wform">
+        <div class="fcell"><span class="flabel">腹囲（cm）</span>
+          <input type="number" id="waistCm" step="0.1" min="40" max="160" inputmode="decimal" placeholder="cm"></div>
+        <div class="fcell"><span class="flabel">胸囲（cm）</span>
+          <input type="number" id="chestCm" step="0.1" min="40" max="200" inputmode="decimal" placeholder="cm"></div>
+        <div class="ffull"><button type="button" class="btn" onclick="addWaist()">追加 / 更新</button></div>
+      </div>
+      <div id="waistList"></div>
+    </div>
+  </div>
+
+  </div></div>
 
 <div id="tab-history" class="hidden">
   <div class="card">
