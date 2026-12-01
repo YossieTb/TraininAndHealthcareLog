@@ -608,13 +608,13 @@
         <span>この日はトレーニングをしなかった（休養日）</span>
       </div>
       <label>休養・中止の理由</label>
-      <div class="dnrow" style="gap:8px;">
-        <input type="text" id="dnReason" class="dnin" style="flex:1;" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)">
-        <button type="button" class="btn btn-ghost" style="margin-top:0;flex:0 0 auto;font-size:12px;" onclick="dnReasonCopyPrev()">前日と同じ</button>
+      <textarea id="dnReason" class="dntxt" rows="2" style="width:100%;min-height:2.6em;" placeholder="例：出張で時間が取れず / 肩の違和感 / 疲労" onblur="dnSet('reason',this.value)"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:4px;">
+        <button type="button" class="btn btn-ghost" style="margin-top:0;padding:5px 14px;font-size:12px;" onclick="dnReasonCopyPrev()">前日と同じ</button>
       </div>
-      <label>この日の調子（1タップで記録・再タップで解除）</label>
+      <label style="cursor:pointer;" onclick="dnChipsEnsure(0)">この日の調子（下のボタンをタップして記録）</label>
       <div class="chips" id="dnCondChips" style="margin-bottom:10px;"></div>
-      <label>例外タグ（通常日の評価から外す日だけ選ぶ。複数可）</label>
+      <label style="cursor:pointer;" onclick="dnChipsEnsure(0)">例外タグ（下のボタンをタップして選択・複数可）</label>
       <div class="chips" id="dnExcChips"></div>
       <div class="dnhint">「外食」「飲み会」「体調不良」「出張・帰省・旅行」「チートデイ」のいずれかを付けた日は、週次評価のコンプラ統計から除外し、注記として扱います。付けない日だけが厳密に判定されます。</div>
       <label>目標（自分で入力）</label>
@@ -751,6 +751,23 @@
 
 <script>
 "use strict";
+/* 安全装置2: 調子・例外タグのボタンが描画されるまで再試行（折りたたみや初期化エラーに強くする） */
+function dnChipsEnsure(attempt){
+  attempt=attempt||0;
+  var c=document.getElementById("dnCondChips"), e=document.getElementById("dnExcChips");
+  var okC=c&&c.querySelector("button"), okE=e&&e.querySelector("button");
+  if(okC&&okE) return;
+  try{ if(typeof dnCondRender==="function")dnCondRender(); }catch(err){}
+  try{ if(typeof dnExcRender==="function")dnExcRender(); }catch(err){}
+  if(attempt<10) setTimeout(function(){ try{ dnChipsEnsure(attempt+1); }catch(err){} }, 300);
+}
+document.addEventListener("click",function(ev){
+  var t=ev.target;
+  if(t&&(t.id==="dnCondChips"||t.id==="dnExcChips"||(t.parentElement&&(t.parentElement.id==="dnCondChips"||t.parentElement.id==="dnExcChips")))){
+    try{ dnChipsEnsure(0); }catch(e){}
+  }
+});
+
 /* 安全装置: タブバーが何らかのコンテナに閉じ込められている場合、body直下へ移動して必ず表示させる */
 (function(){
   function fixTabbar(){
@@ -1748,6 +1765,7 @@ function init(){
   dnLoad(); slLoad();
   try{ if(typeof dnCondRender==="function")dnCondRender(); }catch(e){}
   try{ if(typeof dnExcRender==="function")dnExcRender(); }catch(e){}
+  try{ dnChipsEnsure(); }catch(e){}
   var onDatePicked=function(){ setSessionDate(dEl.value); };
   dEl.addEventListener("change",onDatePicked);
   dEl.addEventListener("blur",onDatePicked);
