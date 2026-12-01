@@ -590,7 +590,7 @@
   </div>
   </div>
 </div>
-</div>
+
 
 <div id="tab-condition" class="hidden">
   <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
@@ -751,6 +751,17 @@
 
 <script>
 "use strict";
+/* 安全装置: タブバーが何らかのコンテナに閉じ込められている場合、body直下へ移動して必ず表示させる */
+(function(){
+  function fixTabbar(){
+    var tb=document.querySelector(".tabbar");
+    if(tb && tb.parentElement!==document.body) document.body.appendChild(tb);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",fixTabbar);
+  else fixTabbar();
+  window.addEventListener("load",fixTabbar);
+})();
+
 /* =====================================================================
    トレーニング記録アプリ v7.1
    ・自重（ボディウェイト）種目のチェック対応
