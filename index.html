@@ -593,7 +593,7 @@
 
 
 <div id="tab-condition" class="hidden">
-  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 睡眠メモ / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
+  <div class="gcat"><div class="ghead" data-ghead="cat:life" onclick="toggleCat('cat:life')"><span class="chev">▼</span><span class="gct">🛏️ 体調の記録</span><span class="gsub">1日の概要 / 調子 / 腹囲・胸囲</span></div><div class="gbody" data-gbody="cat:life">
   <div class="card">
     <div class="chead" data-chead="area:daynote" onclick="toggleArea('area:daynote')">
       <span class="chev">▼</span><span class="ct">📝 1日の概要</span><span class="cs" data-csum="area:daynote"></span>
@@ -630,10 +630,7 @@
     </div>
   </div>
 
-  <div class="card">
-    <div class="chead" data-chead="area:sleep" onclick="toggleArea('area:sleep')">
-      <span class="chev">&#9654;</span><span class="ct">&#127769; 睡眠メモ</span><span class="cs">服用・眠気・就床・飲酒</span>
-    </div>
+  
     <div class="cbody collapsed" data-cbody="area:sleep">
       <div class="qhint">この欄は「選んでいる記録日」の前夜〜当日朝の出来事を書きます。入力は夜ではなく<b>翌朝が楽です</b>：服薬・就床・起床時の症状・飲酒の有無を、朝にまとめて入れれば前夜分がすべて埋まります（保存ボタン不要・自動保存）。日付はこの画面の先頭にある「日付」欄と共通です。</div>
       <div class="dnhint" id="slDateLine"></div>
@@ -3321,16 +3318,11 @@ function dnExcRender(){
   var h="";
   DN_EXC.forEach(function(t){
     var on=cur.indexOf(t)>=0;
-    h+='<button type="button" class="btn '+(on?"btn-primary":"btn-ghost")+'" data-exc="'+t+'" style="margin:2px 4px 2px 0;padding:4px 12px;font-size:12px;">'+(on?"✓ ":"")+t+'</button>';
+    h+='<button type="button" class="btn '+(on?"btn-primary":"btn-ghost")+'" data-exc="'+t+'" onclick="dnExcToggle(\''+t+'\')" style="margin:2px 4px 2px 0;padding:4px 12px;font-size:12px;">'+(on?"✓ ":"")+t+'</button>';
   });
   box.innerHTML=h;
 }
-(function(){
-  document.addEventListener("click",function(ev){
-    var b=ev.target&&ev.target.closest?ev.target.closest("[data-exc]"):null;
-    if(b&&typeof dnExcToggle==="function"){ ev.preventDefault(); dnExcToggle(b.getAttribute("data-exc")); }
-  },true);
-})();
+
 function dnGoalManual(v){ dnUpsertGoal(dnCurDate(), String(v==null?"":v), "manual", new Date().toISOString()); dnMsg(); }
 function dnRest(on){
   var a=dnAll(), d=dnCurDate(), r=(a[d]&&typeof a[d]==="object")?a[d]:{};
