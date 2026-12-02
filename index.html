@@ -628,28 +628,7 @@
   </div>
 
   
-    <div class="cbody collapsed" data-cbody="area:sleep">
-      <div class="qhint">この欄は「選んでいる記録日」の前夜〜当日朝の出来事を書きます。入力は夜ではなく<b>翌朝が楽です</b>：服薬・就床・起床時の症状・飲酒の有無を、朝にまとめて入れれば前夜分がすべて埋まります（保存ボタン不要・自動保存）。日付はこの画面の先頭にある「日付」欄と共通です。</div>
-      <div class="dnhint" id="slDateLine"></div>
-      <div class="sform">
-        <label>服用時刻（深夜0時以降）<input type="time" id="slDose" onchange="slSet('dose',this.value)"></label>
-        <label>就床時刻（深夜0時以降）<input type="time" id="slBed" onchange="slSet('bed',this.value)"></label>
-        <label>眠気が来た時刻（任意）<input type="time" id="slSleepy" onchange="slSet('sleepy',this.value)"></label>
-        <label>起床時の症状（今朝）<select id="slWakesym" onchange="slSet('wakesym',this.value)"><option value="">--</option><option value="なし">なし（気にならない）</option><option value="軽い">軽い（気になるが支障なし）</option><option value="強い">強い（支障がある）</option></select></label>
-        <label>飲酒（前日の夕方〜夜分）<select id="slAlc" onchange="slSet('alc',this.value)"><option value="">--</option><option>なし</option><option>あり</option></select></label>
-      </div>
-      <div class="slhelp"><b>「起床時の症状」</b>＝朝目覚めた直後に<b>自分で感じた不調</b>の強さです。眠気の残り・頭重感・だるさ・ふらつき・筋肉痛・のどの渇きなどをまとめて1つ選びます。<br>なし＝気にならない／軽い＝気になるが活動に支障なし／強い＝支障がある（横になっていたい、二度寝したくなる 等）。自分自身の主観で選んでください。</div>
-      <div class="sbtn">
-        <button type="button" class="btn btn-ghost" onclick="slSleepy(true)">眠気が来た</button>
-        <button type="button" class="btn btn-ghost" onclick="slSleepy(false)">眠気なし</button>
-        <button type="button" class="btn btn-ghost" onclick="slNow()">いま就床</button>
-      </div>
-      <div class="qhint" id="slStatus" style="margin-top:8px;"></div>
-      <div id="slRecent" style="margin-top:6px;"></div>
-    </div>
-  </div>
-
-  <div class="card">
+    <div class="card">
     <div class="chead" data-chead="area:hwaist" onclick="toggleArea('area:hwaist')">
       <span class="chev">▼</span><span class="ct">腹囲・胸囲（メタボ基準 85cm未満）</span><span class="cs" data-csum="area:hwaist"></span>
     </div>
