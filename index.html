@@ -3278,6 +3278,7 @@ function dnCondRender(){
     if(b&&typeof dnCondToggle==="function"){ ev.preventDefault(); dnCondToggle(b.getAttribute("data-cond")); }
   },true);
 })();
+var DN_EXC=["外食","飲み会","体調不良","出張・帰省・旅行","チートデイ"];
 function dnExcToggle(tag){
   var a=dnAll(), d=dnCurDate(), r=(a[d]&&typeof a[d]==="object")?a[d]:{};
   var tags=(r.exc&&Array.isArray(r.exc))?r.exc.slice():[];
